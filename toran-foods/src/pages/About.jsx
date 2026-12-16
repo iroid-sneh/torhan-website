@@ -56,7 +56,7 @@ export default function About() {
         n="05"
         eyebrow="Our restaurants"
         title={["Come", "~say hello."]}
-        text="Meet the family — start with Inara, open now."
+        text="Meet the family — start with Enaraa, open now."
         actions={
           <>
             <Btn to="/restaurants" variant="light" arrow>Restaurant chains</Btn>

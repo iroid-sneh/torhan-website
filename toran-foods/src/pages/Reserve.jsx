@@ -1,13 +1,13 @@
 import { PageHero, Arrow, Img } from "../components/ui";
 import { Form } from "../components/Form";
-import { brand, inara, img, verticals } from "../content";
+import { brand, enaraa, img, verticals } from "../content";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-export const reserveFields = (inaraOnly = false) => [
+export const reserveFields = (enaraaOnly = false) => [
   { name: "name", label: "Full name", required: true, half: true, autoComplete: "name" },
   { name: "phone", label: "Phone", type: "tel", required: true, half: true, autoComplete: "tel" },
-  ...(inaraOnly
+  ...(enaraaOnly
     ? []
     : [{ name: "outlet", label: "Restaurant", type: "select", required: true, options: verticals.filter((v) => v.live).map((v) => v.name) }]),
   { name: "date", label: "Date", type: "date", required: true, half: true, min: today() },
@@ -29,7 +29,7 @@ export default function Reserve() {
         <div className="wrap reserve-block__grid reserve-page">
           <div className="reserve-block__side">
             <Img src={img.table} alt="" className="reserve-img" parallax="6" />
-            <a href={inara.phoneHref} className="callcard" data-fade>
+            <a href={enaraa.phoneHref} className="callcard" data-fade>
               <em>Call to reserve</em>
               <strong>{brand.phone}</strong>
               <span className="link-arrow">Tap to call <Arrow /></span>

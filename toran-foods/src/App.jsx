@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import { useLenis, useReveals, useGlobalResize, scrollToTop, scrollToEl } from "./lib/motion";
@@ -7,7 +7,7 @@ import { useLenis, useReveals, useGlobalResize, scrollToTop, scrollToEl } from "
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Restaurants from "./pages/Restaurants";
-import Inara from "./pages/Inara";
+import Enaraa from "./pages/Enaraa";
 import Catering from "./pages/Catering";
 import Contact from "./pages/Contact";
 import Reserve from "./pages/Reserve";
@@ -19,7 +19,7 @@ const titles = {
   "/": "Toran Foods LLP — Restaurants, Catering & Hospitality",
   "/about": "About — Toran Foods",
   "/restaurants": "Restaurant Chains — Toran Foods",
-  "/restaurants/inara": "Inara Restaurant — Toran Foods",
+  "/restaurants/enaraa": "Enaraa Restaurant — Toran Foods",
   "/catering": "Catering — Toran Foods",
   "/contact": "Contact — Toran Foods",
   "/reserve": "Reserve a Table — Toran Foods",
@@ -42,7 +42,7 @@ export default function App() {
 
   useReveals(scope, pathname);
 
-  // deep links like /restaurants/inara#events
+  // deep links like /restaurants/enaraa#events
   useEffect(() => {
     if (!hash) return;
     const t = setTimeout(() => scrollToEl(hash), 450);
@@ -59,7 +59,9 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/restaurants" element={<Restaurants />} />
-            <Route path="/restaurants/inara" element={<Inara />} />
+            <Route path="/restaurants/enaraa" element={<Enaraa />} />
+            {/* old spelling from the first draft */}
+            <Route path="/restaurants/inara" element={<Navigate to="/restaurants/enaraa" replace />} />
             <Route path="/catering" element={<Catering />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/reserve" element={<Reserve />} />

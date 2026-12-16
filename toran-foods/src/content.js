@@ -20,6 +20,21 @@ export const LOREM_LONG =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
 export const LOREM_SHORT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
 
+/* ------------------------------------------------------------ logos -- */
+/* Enaraa brand kit (files/ — designer: Shivangi Kharwar, 27-12-2025).
+   Three colourways, transparent PNG:
+     goldOlive   gold + olive bird   → use on maroon / photos
+     goldMaroon  gold + maroon bird  → use on ivory / olive
+     oliveMaroon olive + maroon bird → use on gold                        */
+export const logos = {
+  enaraa: {
+    goldOlive: "/brand/enaraa-gold-olive.svg",
+    goldMaroon: "/brand/enaraa-gold-maroon.svg",
+    oliveMaroon: "/brand/enaraa-olive-maroon.svg",
+    icon: "/brand/enaraa-icon.svg",
+  },
+};
+
 /* ---------------------------------------------------------------- brand -- */
 export const brand = {
   name: "Toran Foods",
@@ -40,7 +55,7 @@ export const brand = {
 export const nav = [
   { to: "/about", label: "About" },
   { to: "/restaurants", label: "Restaurants" },
-  { to: "/restaurants/inara", label: "Inara" },
+  { to: "/restaurants/enaraa", label: "Enaraa" },
   { to: "/catering", label: "Catering" },
   { to: "/careers", label: "Careers" },
   { to: "/contact", label: "Contact" },
@@ -77,13 +92,14 @@ export const img = {
 /* The three tiles inside "Restaurant Chains" (per the meeting notes). */
 export const verticals = [
   {
-    key: "inara",
-    name: "Inara",
+    key: "enaraa",
+    name: "Enaraa",
+    logo: "/brand/enaraa-gold-olive.svg",
     kind: "Restaurant",
     status: "Now open",
     live: true,
-    to: "/restaurants/inara",
-    cta: "Visit Inara",
+    to: "/restaurants/enaraa",
+    cta: "Visit Enaraa",
     image: img.interior2,
     blurb: LOREM_SHORT,
   },
@@ -111,16 +127,16 @@ export const verticals = [
   },
 ];
 
-/* -------------------------------------------------------------------- inara -- */
-export const inara = {
-  name: "Inara",
+/* -------------------------------------------------------------------- enaraa -- */
+export const enaraa = {
+  name: "Enaraa",
   kind: "Restaurant by Toran Foods",
   intro: LOREM_LONG,
   hours: "Hours to be announced", // TBA
   address: "Address to be announced", // TBA
   phone: brand.phone,
   phoneHref: brand.phoneHref,
-  mapHref: "https://www.google.com/maps/search/?api=1&query=Inara+Restaurant", // TBA exact pin
+  mapHref: "https://www.google.com/maps/search/?api=1&query=Enaraa+Restaurant", // TBA exact pin
   orderHref: null, // future: link to the food-ordering app / portal
   gallery: [img.interior2, img.plate, img.bar, img.curry, img.guests, img.plate2],
   upcoming: [
@@ -167,14 +183,14 @@ export const cateringServices = [
 /* ---------------------------------------------------------------- careers -- */
 export const openings = [
   // TBA — placeholder roles until the client shares real requirements
-  { title: "Kitchen team", meta: "Inara", type: "Full-time" },
-  { title: "Service staff", meta: "Inara", type: "Full-time" },
+  { title: "Kitchen team", meta: "Enaraa", type: "Full-time" },
+  { title: "Service staff", meta: "Enaraa", type: "Full-time" },
   { title: "Catering operations", meta: "Toran Foods", type: "Full-time" },
   { title: "Open application", meta: "Any outlet", type: "Any" },
 ];
 
 export const marqueeWords = [
-  "Inara Restaurant",
+  "Enaraa Restaurant",
   "Reserve a Table",
   "Catering",
   "Live Events",

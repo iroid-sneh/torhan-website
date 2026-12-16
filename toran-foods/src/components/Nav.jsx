@@ -1,24 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { nav, brand } from "../content";
+import { nav, brand, logos } from "../content";
 import { getLenis } from "../lib/motion";
 import { Arrow } from "./ui";
 
 export function Logo({ onClick }) {
+  // Enaraa logo from the brand kit: gold + maroon bird on light backgrounds,
+  // gold + olive bird over dark sections and the open menu (swapped in CSS).
   return (
-    <Link to="/" className="logo" onClick={onClick} aria-label="Toran Foods — home">
-      {/* TBA — swap for the client's logo file */}
-      <svg className="logo__mark" viewBox="0 0 40 28" aria-hidden="true">
-        <path d="M2 4h36" />
-        <circle cx="8" cy="11" r="3.4" />
-        <circle cx="16" cy="15" r="3.4" />
-        <circle cx="24" cy="15" r="3.4" />
-        <circle cx="32" cy="11" r="3.4" />
-        <path className="leaf" d="M20 18 l-3.4 7 h6.8z" />
-      </svg>
-      <span className="logo__name">
-        Toran<em>Foods</em>
-      </span>
+    <Link to="/" className="logo" onClick={onClick} aria-label="Enaraa by Toran Foods, home">
+      <img className="logo__img logo__img--light" src={logos.enaraa.goldMaroon} alt="" width="128" height="60" />
+      <img className="logo__img logo__img--dark" src={logos.enaraa.goldOlive} alt="" width="128" height="60" />
     </Link>
   );
 }

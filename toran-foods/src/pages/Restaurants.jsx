@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { PageHero, SecHead, Btn, Arrow, CtaPanel, Words } from "../components/ui";
 import { verticals, brand, img } from "../content";
 
-/** The three tiles: Inara (live) · Coming soon · Catering. Used on Home too. */
+/** The three tiles: Enaraa (live) · Coming soon · Catering. Used on Home too. */
 export function VerticalTiles() {
   return (
     <div className="tiles" data-stagger>
@@ -21,7 +21,13 @@ export function VerticalTiles() {
           </div>
           <div className="tile__bottom">
             <span className="tile__kind">{v.kind}</span>
-            <h3 className="tile__name">{v.name}</h3>
+            {v.logo ? (
+              <h3 className="tile__name tile__name--logo">
+                <img className="tile__logo" src={v.logo} alt={v.name} width="300" height="141" />
+              </h3>
+            ) : (
+              <h3 className="tile__name">{v.name}</h3>
+            )}
             <p className="tile__blurb">{v.blurb}</p>
             <span className="tile__cta">
               {v.cta} <Arrow />
@@ -74,11 +80,11 @@ export default function Restaurants() {
 
       <CtaPanel
         n="03"
-        title={["Start with", "~Inara."]}
+        title={["Start with", "~Enaraa."]}
         text="Our first restaurant is open now. See the room, the plates and what's on this month."
         actions={
           <>
-            <Btn to="/restaurants/inara" variant="light" arrow>Visit Inara</Btn>
+            <Btn to="/restaurants/enaraa" variant="light" arrow>Visit Enaraa</Btn>
             <Btn to="/reserve" variant="outline">Reserve a table</Btn>
           </>
         }

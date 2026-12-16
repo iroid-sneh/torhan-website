@@ -1,10 +1,52 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { brand, inara } from "../content";
+import { brand, enaraa } from "../content";
 import { Btn } from "./ui";
 
 const year = new Date().getFullYear();
 
+/* Hover "lamp": a circle of warm light follows the cursor over the wordmark,
+   lighting the letters gold beneath it. */
+function useLamp(ref) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const ease = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.16;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const paint = () => {
+      x += (tx - x) * ease;
+      y += (ty - y) * ease;
+      el.style.setProperty("--mx", x + "px");
+      el.style.setProperty("--my", y + "px");
+      raf = Math.abs(tx - x) > 0.2 || Math.abs(ty - y) > 0.2 ? requestAnimationFrame(paint) : 0;
+    };
+    const aim = (e) => {
+      const r = el.getBoundingClientRect();
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    const enter = (e) => {
+      aim(e);
+      x = tx; y = ty; // start the light where the cursor came in
+      el.classList.add("is-lit");
+    };
+    const leave = () => el.classList.remove("is-lit");
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointermove", aim);
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointermove", aim);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, [ref]);
+}
+
 export default function Footer() {
+  const bigRef = useRef(null);
+  useLamp(bigRef);
   return (
     <footer className="foot" data-dark>
       <div className="wrap">
@@ -30,12 +72,12 @@ export default function Footer() {
               </ul>
             </div>
             <div className="foot__col">
-              <h4>Inara</h4>
+              <h4>Enaraa</h4>
               <ul>
-                <li><Link to="/restaurants/inara">Visit Inara</Link></li>
-                <li><Link to="/restaurants/inara#events">Upcoming events</Link></li>
+                <li><Link to="/restaurants/enaraa">Visit Enaraa</Link></li>
+                <li><Link to="/restaurants/enaraa#events">Upcoming events</Link></li>
                 <li><Link to="/reserve">Reserve a table</Link></li>
-                <li><a href={inara.mapHref} target="_blank" rel="noreferrer">Get directions ↗</a></li>
+                <li><a href={enaraa.mapHref} target="_blank" rel="noreferrer">Get directions ↗</a></li>
               </ul>
             </div>
             <div className="foot__col">
@@ -50,7 +92,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="foot__big" data-fit aria-hidden="true">Toran Foods</div>
+        <div className="foot__big" data-fit data-text="Toran Foods" aria-hidden="true" ref={bigRef}>
+          Toran Foods
+          <span className="foot__lamp"></span>
+        </div>
 
         <div className="foot__bottom">
           <p>© {year} {brand.legal}. All rights reserved.</p>

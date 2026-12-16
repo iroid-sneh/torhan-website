@@ -1,4 +1,4 @@
-* [ ] 
+* [ ]
 
 # Meeting Notes: Website Requirements for Toran Foods
 
@@ -14,7 +14,7 @@ Dhwani outlined the website requirements for Toran Foods LLP to establish an off
 
 ## 3. Discussion Points
 
-### Brand Identity and Business Overview
+* [ ] Brand Identity and Business Overview
 
 - The website is being built for the MD of Toran Foods LLP to establish an online presence on Google.
 - Toran Foods LLP operates as a parent entity covering multiple business verticals, including restaurant chains and catering.

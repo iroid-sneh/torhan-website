@@ -165,22 +165,31 @@ export function Rows({ items, onPick }) {
 }
 
 /* -------------------------------------------------------- page header -- */
-export function PageHero({ eyebrow, title, text, image, children }) {
+/** `logo` (an image URL) replaces the text title — used for brand pages. */
+export function PageHero({ eyebrow, title, text, image, logo, children }) {
   return (
     <section className={"phero" + (image ? " phero--img" : "")} data-hero {...(image ? { "data-dark": "" } : {})}>
       <div className="hero__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div className="phero__inner">
         <span className="pill" data-hero-pill><span className="pill__dot"></span>{eyebrow}</span>
-        <h1 className="phero__title">
-          {title.map((l, i) => {
-            const alt = l.startsWith("~");
-            return (
-              <span key={i} className={"line" + (alt ? " line--alt" : "")}>
-                <i>{alt ? l.slice(1) : l}</i>
-              </span>
-            );
-          })}
-        </h1>
+        {logo ? (
+          <h1 className="phero__logo">
+            <span className="line">
+              <i><img src={logo} alt={title.join(" ")} width="760" height="356" /></i>
+            </span>
+          </h1>
+        ) : (
+          <h1 className="phero__title">
+            {title.map((l, i) => {
+              const alt = l.startsWith("~");
+              return (
+                <span key={i} className={"line" + (alt ? " line--alt" : "")}>
+                  <i>{alt ? l.slice(1) : l}</i>
+                </span>
+              );
+            })}
+          </h1>
+        )}
         {(text || children) && (
           <div className="phero__bottom">
             {text && <Words className="lead" text={text} mode="hero" />}

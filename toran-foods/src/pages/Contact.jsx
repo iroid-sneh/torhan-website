@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { PageHero, Arrow, SecHead } from "../components/ui";
 import { Form } from "../components/Form";
-import { brand, inara } from "../content";
+import { brand, enaraa } from "../content";
 
 export default function Contact() {
   const cards = [
     { k: "Call", v: brand.phone, href: brand.phoneHref },
     { k: "Email", v: brand.email, href: `mailto:${brand.email}` },
-    { k: "Visit Inara", v: "Get directions", href: inara.mapHref, ext: true },
+    { k: "Visit Enaraa", v: "Get directions", href: enaraa.mapHref, ext: true },
     { k: "Office", v: brand.address },
   ];
   return (
@@ -51,7 +51,7 @@ export default function Contact() {
                 { name: "name", label: "Name", required: true, half: true, autoComplete: "name" },
                 { name: "phone", label: "Phone", type: "tel", half: true, autoComplete: "tel" },
                 { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
-                { name: "subject", label: "Subject", type: "select", required: true, options: ["General enquiry", "Inara Restaurant", "Catering", "Events", "Partnerships", "Press"] },
+                { name: "subject", label: "Subject", type: "select", required: true, options: ["General enquiry", "Enaraa Restaurant", "Catering", "Events", "Partnerships", "Press"] },
                 { name: "message", label: "Message", type: "textarea", required: true },
               ]}
             />

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Btn, Lines, Words, SecHead, Eyebrow, Img, Marquee, CtaPanel, Arrow } from "../components/ui";
 import { VerticalTiles } from "./Restaurants";
-import { brand, img, inara, owner, marqueeWords, LOREM_LONG } from "../content";
+import { brand, img, enaraa, owner, logos, marqueeWords, LOREM_LONG } from "../content";
 
 export default function Home() {
   return (
@@ -35,7 +35,7 @@ export default function Home() {
             </div>
           </div>
           <ul className="checks" data-hero-stagger>
-            <li><b className="dot dot--live"></b>Inara — now open</li>
+            <li><b className="dot dot--live"></b>Enaraa — now open</li>
             <li><b className="dot"></b>New outlet — coming soon</li>
             <li><b className="dot"></b>Catering — coming soon</li>
           </ul>
@@ -65,10 +65,10 @@ export default function Home() {
       {/* ======================= EXPANDING IMAGE ======================= */}
       <section className="expand">
         <div className="expand__frame" data-expand>
-          <img src={img.interior} alt="Dining room at Inara" loading="lazy" />
+          <img src={img.interior} alt="Dining room at Enaraa" loading="lazy" />
           <div className="expand__cap">
-            <span>Inara · Restaurant by Toran Foods</span>
-            <span>Now open</span>
+            <img className="expand__logo" src={logos.enaraa.goldOlive} alt="Enaraa" width="260" height="122" />
+            <span>Restaurant by Toran Foods · Now open</span>
           </div>
         </div>
       </section>
@@ -126,24 +126,24 @@ export default function Home() {
           <SecHead
             n="05"
             light
-            eyebrow="At Inara"
+            eyebrow="At Enaraa"
             title={["Nights worth", "~remembering"]}
             text="From coffee raves to chef's tables — catch what is coming up next, or look back at the evenings that came before."
           >
-            <Btn to="/restaurants/inara#events" variant="light" arrow data-fade>See all events</Btn>
+            <Btn to="/restaurants/enaraa#events" variant="light" arrow data-fade>See all events</Btn>
           </SecHead>
 
           <div className="glimpse-strip" data-stagger>
-            {inara.glimpses[0].photos.slice(0, 4).map((p, i) => (
+            {enaraa.glimpses[0].photos.slice(0, 4).map((p, i) => (
               <figure key={i} className={"glimpse-strip__item g" + i}>
-                <Img src={p} alt={`${inara.glimpses[0].title} — photo ${i + 1}`} w={800} />
+                <Img src={p} alt={`${enaraa.glimpses[0].title} — photo ${i + 1}`} w={800} />
               </figure>
             ))}
           </div>
           <div className="glimpse-strip__cap" data-fade>
             <span>Past event</span>
-            <strong>{inara.glimpses[0].title}</strong>
-            <Link to="/restaurants/inara#glimpses" className="link-arrow link-arrow--light">
+            <strong>{enaraa.glimpses[0].title}</strong>
+            <Link to="/restaurants/enaraa#glimpses" className="link-arrow link-arrow--light">
               View glimpses <Arrow />
             </Link>
           </div>

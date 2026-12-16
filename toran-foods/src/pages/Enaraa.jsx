@@ -1,20 +1,21 @@
 import { useEffect, useState } from "react";
 import { PageHero, SecHead, Btn, Arrow, Img, Words, Marquee } from "../components/ui";
 import { Form } from "../components/Form";
-import { inara, img } from "../content";
+import { enaraa, img, logos } from "../content";
 import { getLenis } from "../lib/motion";
 import { reserveFields } from "./Reserve";
 
-export default function Inara() {
+export default function Enaraa() {
   const [box, setBox] = useState(null); // { photos, i }
 
   return (
     <>
       <PageHero
         eyebrow="Restaurant by Toran Foods · Now open"
-        title={["Inara"]}
+        title={["Enaraa"]}
+        logo={logos.enaraa.goldOlive}
         image={img.interior2}
-        text={inara.intro}
+        text={enaraa.intro}
       >
         <div className="hero__actions">
           <Btn href="#reserve" onClick={(e) => jump(e, "#reserve")} arrow>Reserve a table</Btn>
@@ -25,12 +26,12 @@ export default function Inara() {
       {/* info bar */}
       <section className="infobar">
         <div className="wrap infobar__grid" data-stagger>
-          <div><em>Hours</em><span>{inara.hours}</span></div>
-          <div><em>Address</em><span>{inara.address}</span></div>
-          <div><em>Call to reserve</em><a href={inara.phoneHref}>{inara.phone}</a></div>
+          <div><em>Hours</em><span>{enaraa.hours}</span></div>
+          <div><em>Address</em><span>{enaraa.address}</span></div>
+          <div><em>Call to reserve</em><a href={enaraa.phoneHref}>{enaraa.phone}</a></div>
           <div>
             <em>Location</em>
-            <a href={inara.mapHref} target="_blank" rel="noreferrer" className="link-arrow">
+            <a href={enaraa.mapHref} target="_blank" rel="noreferrer" className="link-arrow">
               Get directions <Arrow up />
             </a>
           </div>
@@ -47,8 +48,8 @@ export default function Inara() {
             text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore."
           />
           <div className="mosaic" data-stagger>
-            {inara.gallery.map((p, i) => (
-              <button key={i} className={"mosaic__item m" + i} onClick={() => setBox({ photos: inara.gallery, i })} aria-label={`Open photo ${i + 1}`}>
+            {enaraa.gallery.map((p, i) => (
+              <button key={i} className={"mosaic__item m" + i} onClick={() => setBox({ photos: enaraa.gallery, i })} aria-label={`Open photo ${i + 1}`}>
                 <Img src={p} alt="" w={i === 0 ? 1200 : 800} />
               </button>
             ))}
@@ -62,9 +63,9 @@ export default function Inara() {
           <div className="reserve-block__side">
             <SecHead n="02" split={false} eyebrow="Reserve" title={["Book your", "~table"]} />
             <Words className="body" text="Reserve online and we'll confirm by phone, or call the restaurant and book in seconds." />
-            <a href={inara.phoneHref} className="callcard" data-fade>
+            <a href={enaraa.phoneHref} className="callcard" data-fade>
               <em>Prefer to call?</em>
-              <strong>{inara.phone}</strong>
+              <strong>{enaraa.phone}</strong>
               <span className="link-arrow">Tap to call <Arrow /></span>
             </a>
           </div>
@@ -73,7 +74,7 @@ export default function Inara() {
               className="form--card"
               fields={reserveFields(true)}
               submit="Request reservation"
-              success={{ title: "Request received", text: "We'll call you shortly to confirm your table at Inara." }}
+              success={{ title: "Request received", text: "We'll call you shortly to confirm your table at Enaraa." }}
             />
           </div>
         </div>
@@ -85,11 +86,11 @@ export default function Inara() {
           <SecHead
             n="03"
             eyebrow="Upcoming events"
-            title={["What's on", "~at Inara"]}
+            title={["What's on", "~at Enaraa"]}
             text="Book your tickets through the link on each event. Dates and line-ups are announced here first."
           />
           <ul className="events" data-stagger>
-            {inara.upcoming.map((ev, i) => (
+            {enaraa.upcoming.map((ev, i) => (
               <li key={i} className="event">
                 <div className="event__date">
                   <strong>{ev.date}</strong>
@@ -109,12 +110,12 @@ export default function Inara() {
         </div>
       </section>
 
-      <Marquee words={inara.glimpses.map((g) => g.title).concat(["Past events", "Glimpses"])} />
+      <Marquee words={enaraa.glimpses.map((g) => g.title).concat(["Past events", "Glimpses"])} />
 
       {/* ============================ GLIMPSES ============================ */}
       <section className="sec glimpses" id="glimpses" data-dark>
         <div className="wrap">
-          {inara.glimpses.map((g) => (
+          {enaraa.glimpses.map((g) => (
             <div key={g.title}>
               <SecHead n="04" light eyebrow={`Glimpses · ${g.when}`} title={[g.title.split(" ")[0], "~" + g.title.split(" ").slice(1).join(" ")]} text={g.text} />
               <div className="hscroll" data-stagger>
@@ -137,25 +138,25 @@ export default function Inara() {
           <div className="location__copy">
             <SecHead n="05" split={false} eyebrow="Find us" title={["Getting", "~here"]} />
             <dl className="location__list" data-stagger>
-              <div><dt>Address</dt><dd>{inara.address}</dd></div>
-              <div><dt>Hours</dt><dd>{inara.hours}</dd></div>
-              <div><dt>Phone</dt><dd><a href={inara.phoneHref}>{inara.phone}</a></dd></div>
+              <div><dt>Address</dt><dd>{enaraa.address}</dd></div>
+              <div><dt>Hours</dt><dd>{enaraa.hours}</dd></div>
+              <div><dt>Phone</dt><dd><a href={enaraa.phoneHref}>{enaraa.phone}</a></dd></div>
             </dl>
             <div className="hero__actions" data-fade>
-              <Btn href={inara.mapHref} target="_blank" rel="noreferrer" arrow>Open in Google Maps</Btn>
-              {inara.orderHref ? (
-                <Btn href={inara.orderHref} variant="ghost">Order online</Btn>
+              <Btn href={enaraa.mapHref} target="_blank" rel="noreferrer" arrow>Open in Google Maps</Btn>
+              {enaraa.orderHref ? (
+                <Btn href={enaraa.orderHref} variant="ghost">Order online</Btn>
               ) : (
                 <span className="btn btn--soon" aria-disabled="true"><span>Order online · Soon</span></span>
               )}
             </div>
           </div>
-          <a className="mapcard" href={inara.mapHref} target="_blank" rel="noreferrer" data-fade aria-label="Open Inara in Google Maps">
+          <a className="mapcard" href={enaraa.mapHref} target="_blank" rel="noreferrer" data-fade aria-label="Open Enaraa in Google Maps">
             <div className="mapcard__grid" aria-hidden="true"></div>
             <span className="mapcard__road r1"></span>
             <span className="mapcard__road r2"></span>
             <span className="mapcard__road r3"></span>
-            <span className="mapcard__pin"><b></b>Inara</span>
+            <span className="mapcard__pin"><b></b>Enaraa</span>
             <span className="mapcard__cta">Get directions <Arrow up /></span>
           </a>
         </div>
