@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { nav, brand, logos } from "../content";
+import { nav, brand } from "../content";
+import ToranMark from "../ToranMark";
 import { gsap, getLenis, reduced } from "../lib/motion";
 import { Arrow, RollText } from "./ui";
 
-/* Ring logo: the Enaraa mark inside a ring of text that turns slowly, and
-   faster — in the scroll's direction — while the page is moving (ERA §8). */
+/* Ring logo: the Toran Foods mark inside a ring of text that turns slowly, and
+   faster - in the scroll's direction - while the page is moving (ERA §8). */
 function RingLogo({ onClick }) {
   const ring = useRef(null);
   useEffect(() => {
@@ -35,24 +36,13 @@ function RingLogo({ onClick }) {
           <textPath href="#ringlogo-path" textLength="250">TORAN FOODS · A WELCOME AT EVERY DOOR · </textPath>
         </text>
       </svg>
-      <img className="ringlogo__mark ringlogo__mark--light" src="/brand/enaraa-icon-gold-maroon.svg" alt="" width="66" height="78" />
-      <img className="ringlogo__mark ringlogo__mark--dark" src="/brand/enaraa-icon-gold-olive.svg" alt="" width="66" height="78" />
+      <ToranMark className="ringlogo__mark" />
     </Link>
   );
 }
 
-/** Wordmark, kept for places that want the full Enaraa logo. */
-export function Logo({ onClick }) {
-  return (
-    <Link to="/" className="logo" onClick={onClick} aria-label="Enaraa by Toran Foods, home">
-      <img className="logo__img logo__img--light" src={logos.enaraa.goldMaroon} alt="" width="128" height="60" />
-      <img className="logo__img logo__img--dark" src={logos.enaraa.goldOlive} alt="" width="128" height="60" />
-    </Link>
-  );
-}
-
-/* Left rail: scroll progress 00–100 and a turned "Scroll" cue. Written
-   straight to the DOM on scroll — no React re-render per frame. */
+/* Left rail: scroll progress 00-100 and a turned "Scroll" cue. Written
+   straight to the DOM on scroll - no React re-render per frame. */
 function Rail() {
   const num = useRef(null);
   const bar = useRef(null);

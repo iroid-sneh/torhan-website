@@ -17,15 +17,15 @@ import Careers from "./pages/Careers";
 import NotFound from "./pages/NotFound";
 
 const titles = {
-  "/": "Toran Foods LLP — Restaurants, Catering & Hospitality",
-  "/about": "About — Toran Foods",
-  "/restaurants": "Restaurant Chains — Toran Foods",
-  "/restaurants/enaraa": "Enaraa Restaurant — Toran Foods",
-  "/catering": "Catering — Toran Foods",
-  "/contact": "Contact — Toran Foods",
-  "/reserve": "Reserve a Table — Toran Foods",
-  "/feedback": "Leave Feedback — Toran Foods",
-  "/careers": "Careers — Toran Foods",
+  "/": "Toran Foods LLP - Restaurants, Catering & Hospitality",
+  "/about": "About - Toran Foods",
+  "/restaurants": "Restaurant Chains - Toran Foods",
+  "/restaurants/enaraa": "Enaraa Restaurant - Toran Foods",
+  "/catering": "Catering - Toran Foods",
+  "/contact": "Contact - Toran Foods",
+  "/reserve": "Reserve a Table - Toran Foods",
+  "/feedback": "Leave Feedback - Toran Foods",
+  "/careers": "Careers - Toran Foods",
 };
 
 /* Page transitions (ERA §4, Barba): a click on an internal link to another
@@ -68,7 +68,9 @@ export default function App() {
   // new page → jump to top before paint, then title
   useLayoutEffect(() => {
     scrollToTop();
-    document.title = titles[pathname] || "Page not found — Toran Foods";
+    document.title = titles[pathname] || "Page not found - Toran Foods";
+    // Toran Foods colours everywhere; the full Enaraa palette only on its page
+    document.documentElement.dataset.brand = pathname.startsWith("/restaurants/enaraa") ? "enaraa" : "toran";
   }, [pathname]);
 
   useReveals(scope, pathname);

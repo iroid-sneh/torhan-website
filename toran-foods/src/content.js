@@ -1,10 +1,10 @@
 /* ==========================================================================
-   TORAN FOODS — single source of content
+   TORAN FOODS - single source of content
    --------------------------------------------------------------------------
    Everything the client will replace lives here: copy, contact details,
    outlets, events, openings and photos.
 
-   ⚠ PLACEHOLDERS — agreed with the client (meeting, 14 Dec 2026):
+   ⚠ PLACEHOLDERS - agreed with the client (meeting, 14 Dec 2026):
      • Long-form body copy is Lorem Ipsum until real text is supplied.
      • Phone, email, address, hours, owner name, outlet #2 name → TBA.
      • Photos are Unsplash stand-ins until the client shares real ones.
@@ -21,7 +21,7 @@ export const LOREM_LONG =
 export const LOREM_SHORT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
 
 /* ------------------------------------------------------------ logos -- */
-/* Enaraa brand kit (files/ — designer: Shivangi Kharwar, 27-12-2025).
+/* Enaraa brand kit (files/ - designer: Shivangi Kharwar, 27-12-2025).
    Three colourways, transparent PNG:
      goldOlive   gold + olive bird   → use on maroon / photos
      goldMaroon  gold + maroon bird  → use on ivory / olive
@@ -105,7 +105,7 @@ export const verticals = [
   },
   {
     key: "outlet-2",
-    name: "Outlet No. 02", // TBA — the client will share the name
+    name: "Outlet No. 02", // TBA - the client will share the name
     kind: "Restaurant",
     status: "Coming soon",
     live: false,
@@ -140,10 +140,10 @@ export const enaraa = {
   orderHref: null, // future: link to the food-ordering app / portal
   gallery: [img.interior2, img.plate, img.bar, img.curry, img.guests, img.plate2],
   upcoming: [
-    // TBA — replace with the real calendar
-    { date: "TBA", day: "—", title: "Upcoming event", meta: "Live music", ticketHref: "#" },
-    { date: "TBA", day: "—", title: "Upcoming event", meta: "Chef's table", ticketHref: "#" },
-    { date: "TBA", day: "—", title: "Upcoming event", meta: "Weekend special", ticketHref: "#" },
+    // TBA - replace with the real calendar
+    { date: "TBA", day: "-", title: "Upcoming event", meta: "Live music", ticketHref: "#" },
+    { date: "TBA", day: "-", title: "Upcoming event", meta: "Chef's table", ticketHref: "#" },
+    { date: "TBA", day: "-", title: "Upcoming event", meta: "Weekend special", ticketHref: "#" },
   ],
   glimpses: [
     {
@@ -182,7 +182,7 @@ export const cateringServices = [
 
 /* ---------------------------------------------------------------- careers -- */
 export const openings = [
-  // TBA — placeholder roles until the client shares real requirements
+  // TBA - placeholder roles until the client shares real requirements
   { title: "Kitchen team", meta: "Enaraa", type: "Full-time" },
   { title: "Service staff", meta: "Enaraa", type: "Full-time" },
   { title: "Catering operations", meta: "Toran Foods", type: "Full-time" },

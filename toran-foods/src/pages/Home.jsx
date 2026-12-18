@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
-import { Btn, Lines, Words, Chars, Eyebrow, Img, CtaPanel, Arrow, CircleBtn, ArchText } from "../components/ui";
+import { Btn, Lines, Words, Chars, Eyebrow, Img, CtaPanel, Arrow, CircleBtn, Garland } from "../components/ui";
+import ToranMark from "../ToranMark";
 import { brand, img, enaraa, owner, logos, verticals, LOREM_LONG } from "../content";
 
 /* Section order follows ERA-RESIDENCE-MOTION-STUDY.md §7:
-   sticky hero → arch rises over it → expanding photo → horizontal track →
-   manifesto → pinned zoom room → second arch (founder) → CTA → footer. */
+   sticky hero → house section rises over it → expanding photo → horizontal
+   track → manifesto → pinned zoom room → founder rises → CTA → footer.
+   The rising sections have a straight top edge with a toran (garland) hung
+   along it, in place of ERA's round arch. */
 export default function Home() {
   return (
     <>
@@ -30,7 +33,7 @@ export default function Home() {
               </h1>
               <div className="hh__row" data-stagger>
                 <span>{brand.legal}</span>
-                <span className="hh__status"><b></b>Enaraa — now open</span>
+                <span className="hh__status"><b></b>Enaraa - now open</span>
                 <span>{brand.tagline}</span>
               </div>
             </div>
@@ -48,13 +51,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============================ ARCH ============================= */}
+      {/* ============================ HOUSE ============================ */}
       <section className="arch" data-arch-head>
-        <ArchText text="ONE FAMILY · MANY TABLES" />
+        <Garland />
         <div className="wrap arch__inner">
+          <p className="arch__line" aria-hidden="true"><span data-arch-text>ONE FAMILY · MANY TABLES</span></p>
           <div className="arch__row" data-stagger>
             <span>Restaurants</span>
-            <img src="/brand/enaraa-icon-gold-maroon.svg" alt="" width="66" height="78" />
+            <ToranMark className="arch__mark" />
             <span>Catering</span>
           </div>
           <span className="arch__rule" data-line-draw></span>
@@ -131,7 +135,7 @@ export default function Home() {
             as="p"
             mode="scrub"
             className="manifesto__text"
-            text="Every table we set should feel like being welcomed at the door of a home — warm, generous and unhurried. That is the toran we hang at each of our restaurants."
+            text="Every table we set should feel like being welcomed at the door of a home - warm, generous and unhurried. That is the toran we hang at each of our restaurants."
           />
         </div>
       </section>
@@ -152,7 +156,7 @@ export default function Home() {
               <Lines as="h2" className="zoom__title" lines={["Nights worth", "~remembering"]} />
               <Words
                 className="zoom__p"
-                text="From coffee raves to chef's tables — catch what is coming up next, or look back at the evenings that came before."
+                text="From coffee raves to chef's tables - catch what is coming up next, or look back at the evenings that came before."
               />
               <div className="zoom__actions" data-fade>
                 <Btn to="/restaurants/enaraa#events" variant="light" arrow>See all events</Btn>
@@ -167,6 +171,7 @@ export default function Home() {
 
       {/* ============================ OWNER ============================ */}
       <section className="founder founder--arch">
+        <Garland />
         <div className="wrap founder__grid">
           <div className="founder__media">
             <div data-slide className="founder__slide">
@@ -192,7 +197,7 @@ export default function Home() {
       <CtaPanel
         n="06"
         title={["Your table", "~is waiting."]}
-        text="Book online in under a minute, or call the restaurant directly — whichever suits you."
+        text="Book online in under a minute, or call the restaurant directly - whichever suits you."
         image={img.dining}
         actions={
           <>

@@ -9,6 +9,8 @@ The last section, §14, maps each effect to where it now lives in the Toran Food
 
 > **Scope note.** Only the *motion techniques* are reused. ERA's photos, fonts, copy,
 > logo and colours are not ours. Toran Foods keeps its own Enaraa brand kit.
+>
+> **Writing rule.** No em dashes (—) in the site or these docs: use a normal dash (` - `).
 
 ---
 
@@ -244,7 +246,7 @@ The page is 24,500 px tall at 1440×900. Each item below gives *what you see*, t
 
 ### 7.1 Hero (`.hero-scroll-area`, height = 4×100vh + 50rem + 100vh)
 * **See:** a full-bleed villa photo. Centred `ERA / RESIDENCE` (h1, 192px condensed caps) with the
-  script *Estepona* rotated −12° and overlapping it. A row below reads `A PLACE · [by day — by night] ·
+  script *Estepona* rotated −12° and overlapping it. A row below reads `A PLACE · [by day - by night] ·
   TO RETURN TO`, with a circular "View available apartments" button lower down and pulsing map pins.
 * **Build:** `.hero-w` is `position: sticky; top:0; height:100vh`. `.hero-w_bg` is absolute,
   full-width and taller than the viewport (image `h-auto`). The scrubbed timeline runs over the

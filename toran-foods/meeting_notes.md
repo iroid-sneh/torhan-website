@@ -4,9 +4,9 @@
 
 ## 1. Meeting Overview
 
-- Type of Meeting: Client meeting
-- Purpose: Discussion of website requirements, structure, and features for Toran Foods LLP
-- Participants: Dhwani (Client representative for Toran Foods LLP), Sneh (iRoid Solutions / Developer)
+- [ ] Type of Meeting: Client meeting
+- [ ] Purpose: Discussion of website requirements, structure, and features for Toran Foods LLP
+- [ ] Participants: Dhwani (Client representative for Toran Foods LLP), Sneh (iRoid Solutions / Developer)
 
 ## 2. Summary
 

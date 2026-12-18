@@ -9,7 +9,7 @@ export default function Catering() {
         eyebrow="Catering by Toran Foods · Coming soon"
         title={["Catering"]}
         image={img.catering}
-        text="The Toran welcome, brought to your venue. Our catering kitchen is being set up now — send an enquiry and we'll be in touch as bookings open."
+        text="The Toran welcome, brought to your venue. Our catering kitchen is being set up now - send an enquiry and we'll be in touch as bookings open."
       />
 
       <section className="sec">
@@ -38,7 +38,7 @@ export default function Catering() {
             <Form
               className="form--card"
               submit="Send enquiry"
-              success={{ title: "Enquiry received", text: "Thank you — our catering team will reach out with next steps." }}
+              success={{ title: "Enquiry received", text: "Thank you - our catering team will reach out with next steps." }}
               fields={[
                 { name: "name", label: "Name", required: true, half: true, autoComplete: "name" },
                 { name: "phone", label: "Phone", type: "tel", required: true, half: true, autoComplete: "tel" },

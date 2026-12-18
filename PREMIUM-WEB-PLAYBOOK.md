@@ -6,7 +6,7 @@ A reusable recipe for building award-site-quality landing pages in plain **HTML 
 with **Lenis** smooth scroll and **GSAP** ScrollTrigger.
 
 Derived from the "Workforce Website v1" build. Everything here is verified working code,
-not pseudocode. Swap the tokens, the font and the reference site — the machinery stays the same.
+not pseudocode. Swap the tokens, the font and the reference site - the machinery stays the same.
 
 ---
 
@@ -23,19 +23,22 @@ Paste this into a new project and give the agent a prompt like:
 
 The agent should then follow Phases 1 → 5 below in order.
 
-**Non-negotiables** — the three rules that separate this from generic AI output:
+**Non-negotiables** - the four rules that separate this from generic AI output:
 
 1. **Never invent content.** Extract the real copy first, keep it verbatim. Add
    supporting text (eyebrows, section sub-lines) only where a section has none, and never
-   invent statistics — derive numbers from copy that already exists.
+   invent statistics - derive numbers from copy that already exists.
 2. **One display face, used huge.** The single biggest driver of "premium" is a condensed
    display font set at 10–15vw. Timid type = generic site.
 3. **Verify in a real browser.** Screenshot every section at 1440 and 390 before claiming
    it's done. Most bugs in this playbook's checklist were found by looking, not by reasoning.
+4. **No em dashes (—), anywhere.** Not in copy, titles, alt text, code comments or these
+   docs. Use a normal dash with spaces (` - `), or rewrite with a comma or full stop.
+   Placeholders use `-` too (e.g. an unknown date shows `-`).
 
 ---
 
-## 1. Phase 1 — Extract the content
+## 1. Phase 1 - Extract the content
 
 Do this **before** any design work.
 
@@ -54,7 +57,7 @@ Capture, in order: nav links · hero headline · hero subtext · every CTA label
 every section heading · each feature name + description · stats · testimonials (with
 name, role, company) · pricing · FAQ · footer columns · legal line.
 
-Save it verbatim. This is the spec — the design serves this text, not the reverse.
+Save it verbatim. This is the spec - the design serves this text, not the reverse.
 
 ### Content gaps you ARE allowed to fill
 
@@ -63,13 +66,13 @@ Save it verbatim. This is the spec — the design serves this text, not the reve
 | Section has a heading but no sub-line | One clarifying sentence in the brand's voice       |
 | No section numbering                  | `[ 01 ] The Command Center` style eyebrows       |
 | Stats exist only inside prose         | A stats band reusing **those exact numbers** |
-| Placeholder like "Dashboard Preview"  | A real CSS mock (see §6.6) — a huge upgrade      |
+| Placeholder like "Dashboard Preview"  | A real CSS mock (see §6.6) - a huge upgrade      |
 
 Never invent: customer names, review counts, certifications, percentages.
 
 ---
 
-## 2. Phase 2 — Read the reference sites
+## 2. Phase 2 - Read the reference sites
 
 Screenshot each reference at 1440px, plus 2–3 scroll positions. Extract these
 specific decisions rather than a vague vibe:
@@ -87,7 +90,7 @@ Write these down before opening a CSS file.
 
 ---
 
-## 3. Phase 3 — File structure
+## 3. Phase 3 - File structure
 
 ```
 project/
@@ -97,7 +100,7 @@ project/
 └── assets/fonts/YourDisplay.otf
 ```
 
-Serve over HTTP — `file://` blocks `@font-face`:
+Serve over HTTP - `file://` blocks `@font-face`:
 
 ```bash
 python -m http.server 5599
@@ -120,7 +123,7 @@ python -m http.server 5599
 
 ---
 
-## 4. The token layer — this is what makes it theme-swappable
+## 4. The token layer - this is what makes it theme-swappable
 
 **Every color, size and easing lives in `:root`.** Change these ~20 lines and the whole
 site re-themes without touching a single rule below it.
@@ -132,7 +135,7 @@ site re-themes without touching a single rule below it.
   --paper-2:    #eaeef2;   /* subtle raised band     */
   --paper-3:    #dfe3e7;   /* hairlines on light     */
   --white:      #ffffff;   /* cards                  */
-  --ink:        #041534;   /* darkest — dark sections + display type */
+  --ink:        #041534;   /* darkest - dark sections + display type */
   --ink-2:      #0a1a3a;
 
   /* ---- INK ---- */
@@ -270,7 +273,8 @@ Always include a **condensed** fallback stack so the layout doesn't explode if i
 
 - Display type: `line-height` between `.82` and `.94`, negative tracking, uppercase.
 - Body copy: cap at `~46ch`. Wider is unreadable and looks amateur.
-- Mobile needs a **separate, larger** vw multiplier — see §9 gotcha #4.
+- No em dashes (—) in any copy: use ` - ` (see Non-negotiable #4).
+- Mobile needs a **separate, larger** vw multiplier - see §9 gotcha #4.
 
 ---
 
@@ -278,14 +282,14 @@ Always include a **condensed** fallback stack so the layout doesn't explode if i
 
 The editorial vocabulary. Mix and match; a strong page uses 6–9 of these.
 
-### 6.1 Preloader (optional — drop it for SaaS)
+### 6.1 Preloader (optional - drop it for SaaS)
 
 Counter 0→100 + display word mask-up, then the panel wipes away. Adds perceived
 craft on a portfolio/agency site; **remove it for conversion-focused SaaS.**
 
 ### 6.2 Split hero (SaaS) vs full-bleed hero (editorial)
 
-**Editorial** — headline occupies the whole viewport, meta pinned to the bottom:
+**Editorial** - headline occupies the whole viewport, meta pinned to the bottom:
 
 ```html
 <section class="hero">
@@ -326,7 +330,7 @@ craft on a portfolio/agency site; **remove it for conversion-focused SaaS.**
 .hero__scroll { position: absolute; left: var(--gut); bottom: 34px; }
 ```
 
-**Split** — copy left, product card right, inline stat row under. Use for SaaS.
+**Split** - copy left, product card right, inline stat row under. Use for SaaS.
 
 ### 6.3 Split section header (use everywhere)
 
@@ -386,7 +390,7 @@ Title top-left, icon top-right, giant display number, paragraph. Alternate
 white / tinted / accent backgrounds.
 
 **Sizing warning:** don't use `justify-content: space-between` with a tall
-`min-height` — it creates a dead void. Let content size the card and use a
+`min-height` - it creates a dead void. Let content size the card and use a
 number around `clamp(3.4rem, 5.6vw, 5.2rem)` for a 3-up grid.
 
 ### 6.8 Marquee
@@ -433,7 +437,7 @@ function initLenis() {
 }
 ```
 
-### 7.2 Text splitter — no SplitType dependency
+### 7.2 Text splitter - no SplitType dependency
 
 Two functions. `splitWords` for stagger, `splitLines` for mask reveals.
 `splitLines` groups words by measured `offsetTop`, so it finds **real visual lines**.
@@ -512,7 +516,7 @@ function splitLines(el) {
 }
 ```
 
-> **Critical:** call these only after `document.fonts.ready` — otherwise you measure
+> **Critical:** call these only after `document.fonts.ready` - otherwise you measure
 > the fallback font's line breaks. See §7.7.
 
 ### 7.3 Hero entrance
@@ -529,7 +533,7 @@ gsap.timeline({ defaults: { ease: "expo.out" } })
                            duration: 1.4, stagger: .06 }, 0);
 ```
 
-Overlap with negative offsets (`"-=.65"`) — sequential timelines feel slow.
+Overlap with negative offsets (`"-=.65"`) - sequential timelines feel slow.
 
 ### 7.4 Scroll reveals
 
@@ -557,12 +561,12 @@ gsap.from(grid.querySelectorAll("[data-card]"), {
 });
 ```
 
-Always `once: true` for entrances — replaying on scroll-back is cheap-looking.
+Always `once: true` for entrances - replaying on scroll-back is cheap-looking.
 
 ### 7.5 Signature effects (pick 2–3 max)
 
 ```js
-// A. Manifesto word wipe — the payjustnow/studio move
+// A. Manifesto word wipe - the payjustnow/studio move
 gsap.to(splitWords(manifesto), {
   color: "#041534", ease: "none", stagger: 1,
   scrollTrigger: { trigger: manifesto, start: "top 78%", end: "bottom 55%", scrub: .6 },
@@ -660,13 +664,13 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 ---
 
-## 8. `fitText` — make any wordmark span its container exactly
+## 8. `fitText` - make any wordmark span its container exactly
 
 Solves the #1 big-type bug: `font-size: 20vw` keeps growing past a `max-width`
 container, and `overflow: hidden` silently clips the last letter.
 
 Measures the **real rendered advance width**, so it self-corrects for any font,
-weight or letter-spacing — including the fallback face.
+weight or letter-spacing - including the fallback face.
 
 ```js
 function fitText(el) {
@@ -710,10 +714,10 @@ const fitAll = () => document.querySelectorAll("[data-fit]").forEach(fitText);
 
 ---
 
-## 9. Gotchas — every one of these was a real bug
+## 9. Gotchas - every one of these was a real bug
 
 **1. CSS specificity beats component classes.**
-`.foot__box a` is `(0,1,1)`; `.btn--light` is `(0,1,0)` — so the descendant rule wins and
+`.foot__box a` is `(0,1,1)`; `.btn--light` is `(0,1,0)` - so the descendant rule wins and
 paints your white button's label white-on-white. Happened three separate times.
 
 ```css
@@ -732,7 +736,7 @@ Past `--wrap`, the viewport grows but the box doesn't. Use `fitText` (§8), or s
 from the container.
 
 **4. Mobile needs its own display scale.**
-`clamp(3.1rem, 10.6vw, 11rem)` gives only 41px at 390px wide — the clamp *floor* wins and
+`clamp(3.1rem, 10.6vw, 11rem)` gives only 41px at 390px wide - the clamp *floor* wins and
 the type looks timid. Add a breakpoint bump:
 
 ```css
@@ -763,12 +767,12 @@ document.querySelectorAll(".quotes, .cta, .foot").forEach((sec) => {
 });
 ```
 
-A counter, not a boolean — adjacent dark sections would otherwise cancel each other out.
+A counter, not a boolean - adjacent dark sections would otherwise cancel each other out.
 
 **8. Overlay menus need their own nav state.** When a dark menu opens over a light nav,
 the logo and burger vanish. Cover it: `.is-menu-open .nav__burger i { background: #fff; }`
 
-**9. Use `svh`, not `vh`,** for mobile hero height — avoids the browser-chrome jump.
+**9. Use `svh`, not `vh`,** for mobile hero height - avoids the browser-chrome jump.
 
 **10. Only `once: true` triggers, or clean up.** Re-splitting text on resize after an
 entrance has played will reset elements to their hidden state.
@@ -784,6 +788,7 @@ Run before declaring done.
 [ ] Screenshot the same at 390
 [ ] Hero CTAs visible without scrolling at 1440×900
 [ ] Browser console: 0 errors (incl. favicon 404)
+[ ] No em dashes: grep -rn "—" src index.html returns nothing
 [ ] Fitted wordmark not clipped at 1280 / 1520 / 1920
 [ ] Every button: label actually visible (check computed color vs background)
 [ ] Mobile menu opens, closes, and its links scroll correctly
@@ -821,7 +826,7 @@ document.documentElement.scrollWidth > window.innerWidth;   // must be false
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Brand — Proposition</title>
+<title>Brand - Proposition</title>
 <meta name="description" content="…" />
 <link rel="icon" href="data:image/svg+xml,…" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -856,14 +861,14 @@ document.documentElement.scrollWidth > window.innerWidth;   // must be false
 
 ---
 
-## 12. Why this reads as "premium" — the short version
+## 12. Why this reads as "premium" - the short version
 
 1. **One display face, set enormous.** More than any other single choice.
 2. **One accent color.** Two saturated colors halves the perceived quality.
 3. **Hairlines and grids.** 1px rules at 5% opacity imply an underlying system.
 4. **Asymmetry.** Display left / copy right beats centered everything.
 5. **Overlapping motion.** Negative timeline offsets; nothing waits its turn.
-6. **`expo.out` easing.** `cubic-bezier(.16,1,.3,1)` — fast out, long settle.
+6. **`expo.out` easing.** `cubic-bezier(.16,1,.3,1)` - fast out, long settle.
 7. **Real mocks, never placeholders.**
 8. **Restraint on repeat.** Signature moves once or twice, not per section.
 9. **Generous whitespace.** `clamp(90px, 11vw, 160px)` section padding.

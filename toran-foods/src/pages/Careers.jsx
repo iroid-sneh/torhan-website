@@ -15,7 +15,7 @@ export default function Careers() {
       <PageHero
         eyebrow="Careers"
         title={["Join the", "~family"]}
-        text="We're growing — new outlets, a catering kitchen and more. If you love hospitality, there's a place at our table."
+        text="We're growing - new outlets, a catering kitchen and more. If you love hospitality, there's a place at our table."
       />
 
       <section className="sec sec--tight">

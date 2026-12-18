@@ -15,7 +15,7 @@ export default function Contact() {
       <PageHero
         eyebrow="Contact us"
         title={["Say", "~hello"]}
-        text="Questions, partnerships, private events or press — reach the Toran Foods team here."
+        text="Questions, partnerships, private events or press - reach the Toran Foods team here."
       />
       <section className="sec sec--tight">
         <div className="wrap">

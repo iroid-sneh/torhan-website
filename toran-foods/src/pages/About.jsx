@@ -16,7 +16,7 @@ export default function About() {
           <div className="story__copy">
             <Eyebrow n="01">Our story</Eyebrow>
             <Lines as="h2" className="h2" lines={["Why", "~a toran?"]} />
-            <Words className="body" text="A toran is the garland hung over an Indian doorway — marigolds and mango leaves strung to welcome guests in. We chose the name because that welcome is the whole idea." />
+            <Words className="body" text="A toran is the garland hung over an Indian doorway - marigolds and mango leaves strung to welcome guests in. We chose the name because that welcome is the whole idea." />
             <Words className="body" text={LOREM_LONG} />
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function About() {
         n="05"
         eyebrow="Our restaurants"
         title={["Come", "~say hello."]}
-        text="Meet the family — start with Enaraa, open now."
+        text="Meet the family - start with Enaraa, open now."
         actions={
           <>
             <Btn to="/restaurants" variant="light" arrow>Restaurant chains</Btn>

@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap, D, INTRO, reduced, isDesk, lockScroll, unlockScroll, finishIntro, play } from "../lib/motion";
 import { brand } from "../content";
+import ToranMark from "../ToranMark";
 
 /* ==========================================================================
-   Preloader — ERA-RESIDENCE-MOTION-STUDY.md §3
+   Preloader - ERA-RESIDENCE-MOTION-STUDY.md §3
    An ivory sheet with an arch-shaped window cut out of it (CSS mask:
    three solid strips + /brand/arch.svg). The window rises from below the
    fold, widens, then dives up and out past the top edge, so the page
@@ -19,7 +20,7 @@ try {
   firstVisit = !sessionStorage.getItem(KEY);
   sessionStorage.setItem(KEY, "1");
 } catch {
-  /* private mode — always the full intro */
+  /* private mode - always the full intro */
 }
 if (reduced) finishIntro();
 
@@ -115,7 +116,7 @@ export default function Preloader() {
         <span className="pre__frame"><i></i></span>
 
         <div className="pre__content">
-          <img className="pre__icon" data-pre-ctn src="/brand/enaraa-icon-gold-maroon.svg" alt="" width="66" height="78" />
+          <span className="pre__icon" data-pre-ctn><ToranMark /></span>
           <div className="pre__row">
             <span className="pre__side" data-pre-a><Split text="Restaurants" /></span>
             <div className="pre__title">

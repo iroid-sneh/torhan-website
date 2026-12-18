@@ -4,7 +4,7 @@ import { Arrow } from "./ui";
 /**
  * Front-end-only form. No backend was scoped (no payment gateway, no server).
  * `onSubmit` is the single place to wire an email service later
- * (EmailJS / Formspree / a small API) — currently it just resolves.
+ * (EmailJS / Formspree / a small API) - currently it just resolves.
  */
 export function Form({ fields, submit = "Send", success, className = "" }) {
   const [state, setState] = useState("idle"); // idle | sending | done

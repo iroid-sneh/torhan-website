@@ -23,7 +23,7 @@ export default function Reserve() {
       <PageHero
         eyebrow="Reserve a table"
         title={["Reserve", "~a table"]}
-        text="Send a request below and we'll call to confirm — or skip the form and ring the restaurant directly."
+        text="Send a request below and we'll call to confirm - or skip the form and ring the restaurant directly."
       />
       <section className="sec sec--tight">
         <div className="wrap reserve-block__grid reserve-page">

@@ -1,4 +1,3 @@
-import { useId } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { img as photos } from "../content";
 
@@ -92,7 +91,7 @@ export function SecHead({ n, eyebrow, title, text, light, split = true, children
 }
 
 /** Hover roll: two copies of the label; on hover each char slides up one
- *  line, staggered (ERA nav items). Pure CSS — see .roll in global.css. */
+ *  line, staggered (ERA nav items). Pure CSS - see .roll in global.css. */
 export function RollText({ text }) {
   const row = (hidden) => (
     <span className="roll__row" aria-hidden={hidden || undefined}>
@@ -167,20 +166,43 @@ export function Arrow({ up }) {
   );
 }
 
-/* --------------------------------------------------------- arch text -- */
-/** Words set along the inner curve of an arch. Their spacing widens as the
- *  arch scrolls through the viewport (ERA §7.2). Group = [data-arch-head]. */
-export function ArchText({ text, className = "" }) {
-  const id = "arch-" + useId().replace(/:/g, "");
+/* ------------------------------------------------------------ garland -- */
+/** A toran hung along the top edge of a rising section: a lintel with mango
+ *  leaves and marigolds that drop into place, deepest in the middle, then
+ *  sway (motion.js garland(); CSS .garland). Replaces the round arch top. */
+const GARLAND_N = 25;
+export function Garland() {
+  const mid = (GARLAND_N - 1) / 2;
   return (
-    <svg className={"archtext " + className} viewBox="0 0 1000 500" aria-hidden="true" preserveAspectRatio="xMidYMin meet">
-      <defs>
-        <path id={id} d="M 70 500 A 430 430 0 0 1 930 500" />
-      </defs>
-      <text className="archtext__t" data-arch-text>
-        <textPath href={"#" + id} startOffset="50%" textAnchor="middle">{text}</textPath>
-      </text>
-    </svg>
+    <div className="garland" data-garland aria-hidden="true">
+      {Array.from({ length: GARLAND_N }, (_, i) => {
+        const d = Math.abs(i - mid) / mid; // 0 centre → 1 ends
+        const leaf = i % 2 === 0;
+        return (
+          <span
+            key={i}
+            className={"garland__i" + (leaf ? " is-leaf" : " is-bloom") + (i === mid ? " is-centre" : "")}
+            style={{ "--i": i, "--sag": (1 - d * d).toFixed(3) }}
+          >
+            <span className="garland__swing">
+              <i className="garland__thread"></i>
+              {leaf ? (
+                <svg viewBox="0 0 20 46">
+                  <path className="garland__leaf" d="M10 0C17.5 10 17.5 27 10 46 2.5 27 2.5 10 10 0z" />
+                  <path className="garland__vein" d="M10 6v34" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 20 20">
+                  <circle className="garland__bloom" cx="10" cy="10" r="9" />
+                  <circle className="garland__petals" cx="10" cy="10" r="6.4" />
+                  <circle className="garland__heart" cx="10" cy="10" r="2.6" />
+                </svg>
+              )}
+            </span>
+          </span>
+        );
+      })}
+    </div>
   );
 }
 

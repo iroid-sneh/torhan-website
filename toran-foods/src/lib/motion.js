@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Motion layer — Lenis + GSAP (ScrollTrigger, CustomEase)
-   Modelled on era-residence.com — see ../../../ERA-RESIDENCE-MOTION-STUDY.md
+   Motion layer - Lenis + GSAP (ScrollTrigger, CustomEase)
+   Modelled on era-residence.com - see ../../../ERA-RESIDENCE-MOTION-STUDY.md
    React owns the DOM, so nothing here mutates markup: text is pre-split by
    <Lines>, <Chars> and <Words> (ui.jsx) and this file only animates.
    ========================================================================== */
@@ -129,7 +129,7 @@ const fontsReady = () =>
   document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
 
 /* ===================================================================
-   TEXT PRIMITIVES (ERA §5) — each takes (el, mode, delay)
+   TEXT PRIMITIVES (ERA §5) - each takes (el, mode, delay)
    mode: "initial" (hidden state) | "reveal" | "hide"
    =================================================================== */
 const chars = (el) => el.querySelectorAll(".ch");
@@ -264,7 +264,7 @@ function runUnits(units, mode, delay = DELAY) {
   units.forEach(([type, el], i) => PRIM[type](el, mode, delay + (mode === "initial" ? 0 : i * STAGGER)));
 }
 
-/** Hidden state for every group — runs before first paint. */
+/** Hidden state for every group - runs before first paint. */
 function prepare(scope) {
   gsap.utils.toArray(GROUPS, scope).forEach((g) => {
     g._units = unitsOf(g);
@@ -272,6 +272,8 @@ function prepare(scope) {
   });
   const media = gsap.utils.toArray("[data-hero-media]", scope);
   if (media.length) gsap.set(media, { clipPath: "inset(100% 0% 0% 0%)" });
+  const leaves = gsap.utils.toArray("[data-garland] > *", scope);
+  if (leaves.length) gsap.set(leaves, { scaleY: 0 });
 }
 
 /** One trigger per group: fires as soon as its top enters the viewport. */
@@ -355,6 +357,7 @@ export function useReveals(scopeRef, key) {
         heroScroll(scope);
         heroMedia(scope);
         archText(scope);
+        garland(scope);
         cleanups.push(hscroll(scope));
         zoomArea(scope);
         footerReveal(scope);
@@ -381,7 +384,7 @@ export function useReveals(scopeRef, key) {
    SCROLL SCENES
    =================================================================== */
 
-/* ERA §7.1 — sticky hero: type drifts up 1.25× faster than the photo,
+/* ERA §7.1 - sticky hero: type drifts up 1.25× faster than the photo,
    then the photo zooms 1 → 2 while the next (arch) section rises over it */
 function heroScroll(scope) {
   scope.querySelectorAll("[data-hero-scroll]").forEach((area) => {
@@ -414,19 +417,39 @@ function heroMedia(scope) {
   });
 }
 
-/* ERA §7.2 — words spread apart along the arch as it rises */
+/* ERA §7.2 - words spread apart as the house section rises */
 function archText(scope) {
   scope.querySelectorAll("[data-arch-head]").forEach((head) => {
     const t = head.querySelectorAll("[data-arch-text]");
     if (!t.length) return;
     gsap.fromTo(t, { wordSpacing: "0rem" }, {
-      wordSpacing: isDesk() ? "7rem" : "2.4rem", ease: "none",
+      wordSpacing: isDesk() ? "7rem" : "0.9rem", ease: "none",
       scrollTrigger: { trigger: head, start: "top bottom", end: "bottom top", scrub: true },
     });
   });
 }
 
-/* ERA §7.5 — vertical scroll drives a horizontal track (desktop only) */
+/* The toran on a rising section: leaves and marigolds drop from the lintel,
+   middle first, with a springy settle (ui.jsx <Garland>). end "max" so a page
+   loaded below the section still shows it. */
+function garland(scope) {
+  scope.querySelectorAll("[data-garland]").forEach((g) => {
+    const items = g.children;
+    const tl = gsap.to(items, {
+      scaleY: 1, paused: true, duration: 1.4, ease: "elastic.out(1, 0.5)",
+      stagger: { each: 0.035, from: "center" },
+    });
+    ScrollTrigger.create({
+      trigger: g.parentElement, start: "top 80%", end: "max",
+      onEnter: (self) => {
+        tl.play();
+        self.kill();
+      },
+    });
+  });
+}
+
+/* ERA §7.5 - vertical scroll drives a horizontal track (desktop only) */
 function hscroll(scope) {
   if (!isDesk()) return null;
   const offs = [];
@@ -466,7 +489,7 @@ function hscroll(scope) {
   return () => offs.forEach((f) => f());
 }
 
-/* ERA §7.9 — pinned section zooms 1 → 2 and fades as the next arch rises */
+/* ERA §7.9 - pinned section zooms 1 → 2 and fades as the next arch rises */
 function zoomArea(scope) {
   scope.querySelectorAll("[data-zoom-area]").forEach((area) => {
     const media = area.querySelector("[data-zoom-media]");
@@ -478,7 +501,7 @@ function zoomArea(scope) {
   });
 }
 
-/* ERA §7.13 — the last CTA photo shrinks into a framed card while the
+/* ERA §7.13 - the last CTA photo shrinks into a framed card while the
    footer fades and scales up beneath it */
 function footerReveal(scope) {
   // the CTA (200vh, sticky photo) closes into a framed card over its last screen
@@ -538,7 +561,7 @@ function expand(scope) {
   });
 }
 
-/* ERA §6 — image drifts inside its frame (numeric = amount in %) */
+/* ERA §6 - image drifts inside its frame (numeric = amount in %) */
 function parallax(scope) {
   gsap.utils.toArray("[data-parallax]", scope).forEach((el) => {
     const amt = parseFloat(el.dataset.parallax) || 10;
@@ -582,7 +605,7 @@ function marquee(scope) {
   return () => offs.forEach((f) => f());
 }
 
-/* ERA §9 — magnetic pull in em (strength 25), elastic return */
+/* ERA §9 - magnetic pull in em (strength 25), elastic return */
 function magnets(scope) {
   if (isTouch || !isDesk()) return [];
   return [...scope.querySelectorAll("[data-magnet]")].map((el) => {

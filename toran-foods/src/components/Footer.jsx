@@ -59,7 +59,7 @@ export default function Footer() {
         <div className="foot__top">
           <div className="foot__brand">
             <p className="foot__lede">
-              A family of restaurants and kitchens, <em>hung at the door</em> like a toran — to welcome you in.
+              A family of restaurants and kitchens, <em>hung at the door</em> like a toran - to welcome you in.
             </p>
             <div className="foot__actions">
               <Btn to="/reserve" variant="light" arrow>Reserve a table</Btn>

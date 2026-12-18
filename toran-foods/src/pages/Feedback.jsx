@@ -8,7 +8,7 @@ export default function Feedback() {
       <PageHero
         eyebrow="Leave feedback"
         title={["Tell us", "~how it went"]}
-        text="Good, bad or somewhere in between — every note is read by the team and helps us set a better table next time."
+        text="Good, bad or somewhere in between - every note is read by the team and helps us set a better table next time."
       />
       <section className="sec sec--tight">
         <div className="wrap narrow">
