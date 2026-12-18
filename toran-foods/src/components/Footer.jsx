@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { brand, enaraa } from "../content";
-import { Btn } from "./ui";
+import { Btn, RollText, Arrow } from "./ui";
+import { getLenis } from "../lib/motion";
 
 const year = new Date().getFullYear();
 
@@ -47,9 +48,14 @@ function useLamp(ref) {
 export default function Footer() {
   const bigRef = useRef(null);
   useLamp(bigRef);
+  const toTop = () => {
+    const l = getLenis();
+    if (l) l.scrollTo(0, { duration: 2.4, easing: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2) });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   return (
-    <footer className="foot" data-dark>
-      <div className="wrap">
+    <footer className="foot" data-dark data-foot>
+      <div className="wrap" data-foot-inner>
         <div className="foot__top">
           <div className="foot__brand">
             <p className="foot__lede">
@@ -99,6 +105,9 @@ export default function Footer() {
 
         <div className="foot__bottom">
           <p>© {year} {brand.legal}. All rights reserved.</p>
+          <button type="button" className="foot__top-btn" onClick={toTop}>
+            <RollText text="To top" /> <Arrow up />
+          </button>
           <ul className="foot__social">
             {brand.social.map((s) => (
               <li key={s.label}><a href={s.href}>{s.label}</a></li>

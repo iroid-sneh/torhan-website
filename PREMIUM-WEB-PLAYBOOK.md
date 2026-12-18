@@ -1,3 +1,5 @@
+* [ ] 
+
 # Premium Editorial Website Playbook
 
 A reusable recipe for building award-site-quality landing pages in plain **HTML + CSS + JS**
@@ -56,12 +58,12 @@ Save it verbatim. This is the spec — the design serves this text, not the reve
 
 ### Content gaps you ARE allowed to fill
 
-| Gap | Fill with |
-|---|---|
-| Section has a heading but no sub-line | One clarifying sentence in the brand's voice |
-| No section numbering | `[ 01 ] The Command Center` style eyebrows |
-| Stats exist only inside prose | A stats band reusing **those exact numbers** |
-| Placeholder like "Dashboard Preview" | A real CSS mock (see §6.6) — a huge upgrade |
+| Gap                                   | Fill with                                          |
+| ------------------------------------- | -------------------------------------------------- |
+| Section has a heading but no sub-line | One clarifying sentence in the brand's voice       |
+| No section numbering                  | `[ 01 ] The Command Center` style eyebrows       |
+| Stats exist only inside prose         | A stats band reusing **those exact numbers** |
+| Placeholder like "Dashboard Preview"  | A real CSS mock (see §6.6) — a huge upgrade      |
 
 Never invent: customer names, review counts, certifications, percentages.
 
@@ -168,13 +170,13 @@ site re-themes without touching a single rule below it.
 
 Swap only the token block:
 
-| Theme | paper | ink | accent |
-|---|---|---|---|
+| Theme                                | paper       | ink         | accent      |
+| ------------------------------------ | ----------- | ----------- | ----------- |
 | **Sentinel** (corporate trust) | `#f6fafe` | `#041534` | `#0051d5` |
-| **Bone** (luxury / studio) | `#f2efe9` | `#171512` | `#c4552d` |
-| **Void** (dark-first tech) | `#0a0a0b` | `#f5f5f5` | `#c8ff2f` |
-| **Paper** (editorial print) | `#ffffff` | `#111111` | `#ff3b1f` |
-| **Mist** (calm fintech) | `#f7f8fa` | `#0d1b2a` | `#00875a` |
+| **Bone** (luxury / studio)     | `#f2efe9` | `#171512` | `#c4552d` |
+| **Void** (dark-first tech)     | `#0a0a0b` | `#f5f5f5` | `#c8ff2f` |
+| **Paper** (editorial print)    | `#ffffff` | `#111111` | `#ff3b1f` |
+| **Mist** (calm fintech)        | `#f7f8fa` | `#0d1b2a` | `#00875a` |
 
 For a **dark-first** theme, flip the meanings: `--paper` becomes near-black,
 `--fg` becomes near-white, `--white` (cards) becomes `rgba(255,255,255,.045)`,
@@ -231,11 +233,11 @@ Always include a **condensed** fallback stack so the layout doesn't explode if i
 
 ### The three-role system
 
-| Role | Font | Where |
-|---|---|---|
+| Role              | Font                                             | Where                                                      |
+| ----------------- | ------------------------------------------------ | ---------------------------------------------------------- |
 | **Display** | Condensed grotesque (Druk, Anton, Archivo Black) | Hero, section heads, card titles, numbers, footer wordmark |
-| **Head** | Neutral geometric (Hanken Grotesk, Satoshi) | Pull-quotes, statements, panel titles |
-| **Body** | UI workhorse (Inter) | Paragraphs, labels, nav, buttons |
+| **Head**    | Neutral geometric (Hanken Grotesk, Satoshi)      | Pull-quotes, statements, panel titles                      |
+| **Body**    | UI workhorse (Inter)                             | Paragraphs, labels, nav, buttons                           |
 
 ### Scale
 
@@ -265,6 +267,7 @@ Always include a **condensed** fallback stack so the layout doesn't explode if i
 ```
 
 **Rules that matter:**
+
 - Display type: `line-height` between `.82` and `.94`, negative tracking, uppercase.
 - Body copy: cap at `~46ch`. Wider is unreadable and looks amateur.
 - Mobile needs a **separate, larger** vw multiplier — see §9 gotcha #4.
@@ -597,11 +600,11 @@ gsap.to(obj, { v: end, duration: 2, ease: "power2.out",
 
 ### 7.6 Motion budget
 
-| Site type | Loader | Split lines | Word stagger | Scrub | Cursor | Magnet | Marquee |
-|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| Agency / portfolio | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Premium brand | ➖ | ✅ | ✅ | ✅ | ➖ | ✅ | ✅ |
-| **SaaS / conversion** | ❌ | hero only | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Site type                   | Loader | Split lines | Word stagger | Scrub | Cursor | Magnet | Marquee |
+| --------------------------- | :----: | :---------: | :----------: | :---: | :----: | :----: | :-----: |
+| Agency / portfolio          |   ✅   |     ✅     |      ✅      |  ✅  |   ✅   |   ✅   |   ✅   |
+| Premium brand               |   ➖   |     ✅     |      ✅      |  ✅  |   ➖   |   ✅   |   ✅   |
+| **SaaS / conversion** |   ❌   |  hero only  |      ❌      |  ❌  |   ❌   |   ❌   |   ❌   |
 
 For SaaS, collapse every reveal into one rule:
 
@@ -759,6 +762,7 @@ document.querySelectorAll(".quotes, .cta, .foot").forEach((sec) => {
     }});
 });
 ```
+
 A counter, not a boolean — adjacent dark sections would otherwise cancel each other out.
 
 **8. Overlay menus need their own nav state.** When a dark menu opens over a light nav,
